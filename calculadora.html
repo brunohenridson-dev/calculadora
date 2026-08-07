@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"/>
+        <title>calculadora</title>
+        <style>
+            body{
+                margin: 0;
+                padding: 0;
+            }
+            header{
+                display: block;
+                background-color: red;
+                width: 100%;
+                padding: 1px 0;
+            }
+            h2{
+                color:white;
+                text-align: center;
+            }
+            h3{
+                padding: 0 8px;
+            }
+            p{
+                padding: 0 8px;
+            }
+        </style>
+    </head>
+    <body>
+<header>
+    <h2>essa é uma calculadora feita por mim</h2>
+</header>
+<h3> insira o número que você quer calcular</h3>
+<input type="text" id="numero1" name="numero1" required><br>
+<h3> insira o outro número que você quer calcular</h3>
+<input type="text" id="numero2" name="numero" required><br>
+<br>
+<fieldset>
+    <legend>selecione a operação que você quer fazer</legend>
+    <div class="caixa">
+        <input type="radio" id="multiplicar" name="calculadora"
+        value="muliplicar" />
+        <label for="multiplicar">multiplicar</label>
+        <input type="radio" id="somar" name="calculadora" value="somar"/>
+        <label for="somar">somar</label>
+        <input type="radio" id="diminuir" name="calculadora" value="diminuir"/>
+        <label for="diminuir">diminuir</label>
+        <input type="radio" id="dividir" name="calculadora" value="dividir"/>
+        <label for="dividir">dividir</label>
+    </div>
+</fieldset>
+<button id="botao" onclick="apertar()">clique para enviar o numero</button><br>
+<p> role a página para ver o resultado</p>
+<br>
+<textarea disabled id="texto" cols="48" rows="3"></textarea>
+<script>
+
+
+    function apertar(){
+let num1 = parseFloat(document.getElementById("numero1").value);
+let num2 = parseFloat(document.getElementById("numero2").value);
+let caixaTexto = document.getElementById("texto");
+//
+let divisao = document.getElementById("dividir");
+let subtrair = document.getElementById("diminuir");
+let multiplicar = document.getElementById("multiplicar");
+let adicao = document.getElementById("somar");
+//
+let resultado = 0;
+if (divisao.checked){
+    if(num2 === 0){
+        caixaTexto.value = "erro: divisao por zero"
+        return;
+    }
+    resultado = num1 / num2;
+} else if (subtrair.checked){
+    resultado = num1 - num2;
+}else if (multiplicar.checked){
+    resultado = num1 * num2;
+}
+else if (adicao.checked){
+    resultado = num1 + num2;
+    }
+    else {
+        caixaTexto.value = "por favor, selecione uma operação";
+        return;
+    }
+    caixaTexto.value = resultado;
+}
+
+</script>
+    </body>
+</html>
