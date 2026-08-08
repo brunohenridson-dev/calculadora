@@ -3,10 +3,12 @@
     <head>
         <meta charset="UTF-8"/>
         <title>calculadora</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <style>
             body{
                 margin: 0;
                 padding: 0;
+                text-align: center;
             }
             header{
                 display: block;
@@ -20,9 +22,121 @@
             }
             h3{
                 padding: 0 8px;
+                font-family: sans-serif;
             }
             p{
                 padding: 0 8px;
+            }
+            #bhaskara{
+                display: block;
+                text-align: center;
+                color: red;
+            }
+            .segundograu{
+                display:grid;
+                grid-template-columns: 2fr 1fr;
+            }
+            #foto{
+                grid-column: 2;
+                width: 90%;
+                height:auto;
+                padding: 3px;
+                border-radius: 3px;
+                grid-row: 1;
+            }
+            .codigo{
+                grid-column: 1;
+                padding: 8px;
+                width: 90%;
+                height: auto;
+                grid-row: 1;
+            }
+            #botaozin{
+                border-radius:5px;
+                color:white;
+                background-color: red;
+            }
+            #botao{
+                border-radius:5px;
+                color:white;
+                background-color: red;
+            }
+            /*celular*/
+            @media(max-width: 600px){
+                body{
+                    padding: 10px;
+                }
+                input, button{
+                    width: 100%;
+                    font-size: 18px;
+                    margin-top: 15px;
+                }
+            }
+            /* Container da chave switch */
+            .switch-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin: 15px 0;
+                font-family: sans-serif;
+            }
+
+            /* Esconde o quadradinho padrão do checkbox */
+            .switch-input {
+                display: none;
+            }
+
+            /* O corpo da chave (pílula escura) */
+            .switch-label {
+                width: 90px;
+                height: 40px;
+                background-color: #2b2b36;
+                border-radius: 25px;
+                position: relative;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 12px;
+                box-sizing: border-box;
+                user-select: none;
+                transition: background-color 0.3s;
+            }
+
+            /* O "LED" circular que se move */
+            .switch-label::after {
+                content: "";
+                width: 22px;
+                height: 22px;
+                background-color: #ff2a2a; /* Vermelho no OFF */
+                border-radius: 50%;
+                position: absolute;
+                left: 10px;
+                transition: all 0.3s ease;
+                box-shadow: 0 0 6px rgba(255, 42, 42, 0.6);
+            }
+
+            /* Texto dentro da chave */
+            .switch-text {
+                color: #ffffff;
+                font-weight: bold;
+                font-size: 14px;
+                position: absolute;
+                right: 12px;
+                transition: all 0.3s ease;
+            }
+
+            /* ESTADO "ON" (Marcado) */
+            .switch-input:checked + .switch-label::after {
+                left: calc(100% - 32px); /* Move o LED para a direita */
+                background-color: #00e611; /* Verde no ON */
+                box-shadow: 0 0 6px rgba(0, 230, 17, 0.6);
+            }
+
+            .switch-input:checked + .switch-label .switch-text {
+                right: auto;
+                left: 12px; /* Move o texto para a esquerda */
             }
         </style>
     </head>
@@ -35,11 +149,11 @@
 <h3> insira o outro número que você quer calcular</h3>
 <input type="text" id="numero2" name="numero" required><br>
 <br>
+
 <fieldset>
     <legend>selecione a operação que você quer fazer</legend>
     <div class="caixa">
-        <input type="radio" id="multiplicar" name="calculadora"
-        value="muliplicar" />
+        <input type="radio" id="multiplicar" name="calculadora" value="muliplicar" />
         <label for="multiplicar">multiplicar</label>
         <input type="radio" id="somar" name="calculadora" value="somar"/>
         <label for="somar">somar</label>
@@ -49,45 +163,125 @@
         <label for="dividir">dividir</label>
     </div>
 </fieldset>
-<button id="botao" onclick="apertar()">clique para enviar o numero</button><br>
+
+<button id="botao" onclick="apertar()">clique para enviar o número</button><br>
 <p> role a página para ver o resultado</p>
 <br>
 <textarea disabled id="texto" cols="48" rows="3"></textarea>
+<h2 id="bhaskara">calculadora de bhaskara</h2>
+<br>
+
+<div class="segundograu">
+<img src="https://s3.static.brasilescola.uol.com.br/img/2016/04/formula-de-bhaskara(1).jpg" alt="imagem da formula de bhaskara" id="foto">
+<div class="codigo">
+ <h3>digite o primeiro(a) termo do bhaskara(aquele elevado ao quadrado)</h3>   
+ <input type="text" id="a" name="calc" required oninput="limparCaixinha()"><br>
+ <h3>digite o segundo(b) termo do bhaskara(aquele da variavel porem sem elevar ao quadrado)</h3>
+ <input type="text" id="b" name="calc1" required oninput="limparCaixinha()"><br>
+ <h3>digite o terceiro(c) termo do baskhara(aquele só com o número)</h3>
+ <input type="text" id="c" name="calc2" required oninput="limparCaixinha()"><br>
+ 
+ <div class="switch-container">
+  <span>Arredondar 2 casas:</span>
+  <input type="checkbox" id="arredondar" class="switch-input" onchange="atualizarTextoToggle(this)">
+  <label for="arredondar" class="switch-label">
+    <span class="switch-text" id="toggle-txt">OFF</span>
+  </label>
+ </div>
+ <button id="botaozin" onclick="bask()">resolver bhaskara</button>
+ <br>
+<textarea id="textarinha" cols="30" rows="4" placeholder="aqui sai o resultado do bhaskara" disabled></textarea>
+</div>
+</div>
+
 <script>
-
-
     function apertar(){
-let num1 = parseFloat(document.getElementById("numero1").value);
-let num2 = parseFloat(document.getElementById("numero2").value);
-let caixaTexto = document.getElementById("texto");
-//
-let divisao = document.getElementById("dividir");
-let subtrair = document.getElementById("diminuir");
-let multiplicar = document.getElementById("multiplicar");
-let adicao = document.getElementById("somar");
-//
-let resultado = 0;
-if (divisao.checked){
-    if(num2 === 0){
-        caixaTexto.value = "erro: divisao por zero"
-        return;
-    }
-    resultado = num1 / num2;
-} else if (subtrair.checked){
-    resultado = num1 - num2;
-}else if (multiplicar.checked){
-    resultado = num1 * num2;
-}
-else if (adicao.checked){
-    resultado = num1 + num2;
-    }
-    else {
-        caixaTexto.value = "por favor, selecione uma operação";
-        return;
-    }
-    caixaTexto.value = resultado;
-}
+        let num1 = parseFloat(document.getElementById("numero1").value);
+        let num2 = parseFloat(document.getElementById("numero2").value);
+        let caixaTexto = document.getElementById("texto");
 
+        let divisao = document.getElementById("dividir");
+        let subtrair = document.getElementById("diminuir");
+        let multiplicar = document.getElementById("multiplicar");
+        let adicao = document.getElementById("somar");
+
+        let resultado = 0;
+        if (divisao.checked){
+            if(num2 === 0){
+                caixaTexto.value = "erro: divisao por zero";
+                return;
+            }
+            resultado = num1 / num2;
+        } else if (subtrair.checked){
+            resultado = num1 - num2;
+        } else if (multiplicar.checked){
+            resultado = num1 * num2;
+        } else if (adicao.checked){
+            resultado = num1 + num2;
+        } else {
+            caixaTexto.value = "por favor, selecione uma operação";
+            return;
+        }
+        caixaTexto.value = resultado;
+    }
+
+    // Função da chave toggle (fora do apertar)
+    function atualizarTextoToggle(checkbox) {
+        const txt = document.getElementById("toggle-txt");
+        txt.innerText = checkbox.checked ? "ON" : "OFF";
+        
+        // Se já houver um cálculo feito, recalcula com ou sem o arredondamento
+        if (document.getElementById("a").value !== "" && document.getElementById("textarinha").value !== "") {
+            bask();
+        }
+    }
+
+    // Função da Bhaskara
+    function bask(){
+        let num3 = parseFloat(document.getElementById("a").value);
+        let num4 = parseFloat(document.getElementById("b").value);
+        let num5 = parseFloat(document.getElementById("c").value);
+        let caixinha = document.getElementById("textarinha");
+
+        if (isNaN(num3) || isNaN(num4) || isNaN(num5)) {
+            caixinha.value = "por favor, digite números válidos";
+            return;
+        }
+
+        if (num3 === 0){
+            caixinha.value = "O valor de 'a' não pode ser 0 na equação de segundo grau";
+            return;
+        }
+
+        let quadradob = num4 * num4;
+        let deltinha = quadradob - 4 * num3 * num5;
+
+        if (deltinha < 0){
+            caixinha.value = `delta = ${deltinha}. nao existe raizes reais, delta deu negativo`;
+            return;
+        }
+
+        let delta = Math.sqrt(deltinha);
+
+        let preResultado1 = -num4 + delta;
+        let resultado1 = preResultado1 / (2 * num3);
+
+        let preResultado2 = -num4 - delta;
+        let resultado2 = preResultado2 / (2 * num3);
+
+        let querArredondar = document.getElementById("arredondar").checked;
+
+        if (querArredondar) {
+            resultado1 = resultado1.toFixed(2);
+            resultado2 = resultado2.toFixed(2);
+        }
+
+        caixinha.value = `x' = ${resultado1}\nx'' = ${resultado2}`;
+    }
+
+    function limparCaixinha() {
+        document.getElementById("textarinha").value = "";
+    }
 </script>
     </body>
 </html>
