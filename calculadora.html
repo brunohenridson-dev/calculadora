@@ -4,6 +4,10 @@
         <meta charset="UTF-8"/>
         <title>calculadora</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="https://images.squarespace-cdn.com/content/v1/5ed94f385cebe76f8b7db919/4dfb23ff-0b8e-449f-b64a-be59cf921e95/Anya+Math.png">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="calculadora simples com bhaskara">
+        <meta property="og:image" content="https://i.pinimg.com/736x/10/58/17/1058179748ecaa9df0b2c3c10bf06a79.jpg">
         <style>
             body{
                 margin: 0;
@@ -161,6 +165,8 @@
         <label for="diminuir">diminuir</label>
         <input type="radio" id="dividir" name="calculadora" value="dividir"/>
         <label for="dividir">dividir</label>
+        <input type="radio" id="mdc" name="calculadora" value="mdc"/>
+        <label for="mdc">MDC</label>
     </div>
 </fieldset>
 
@@ -190,7 +196,7 @@
  </div>
  <button id="botaozin" onclick="bask()">resolver bhaskara</button>
  <br>
-    <br>
+ <br>
 <textarea id="textarinha" cols="30" rows="4" placeholder="aqui sai o resultado do bhaskara" disabled></textarea>
 </div>
 </div>
@@ -205,6 +211,7 @@
         let subtrair = document.getElementById("diminuir");
         let multiplicar = document.getElementById("multiplicar");
         let adicao = document.getElementById("somar");
+        let mdc = document.getElementById("mdc");
 
         let resultado = 0;
         if (divisao.checked){
@@ -219,7 +226,19 @@
             resultado = num1 * num2;
         } else if (adicao.checked){
             resultado = num1 + num2;
-        } else {
+        }
+        //
+        else if(mdc.checked){
+           while(num2 !==0){
+            let temp = num2;
+            num2 = num1 % num2;
+            num1 = temp;
+          resultado = num1;
+           }
+           
+        }
+        //
+        else {
             caixaTexto.value = "por favor, selecione uma operação";
             return;
         }
